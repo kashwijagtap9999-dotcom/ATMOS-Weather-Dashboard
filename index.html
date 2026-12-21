@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3a17e">
+  <meta name="description" content="ATMOS — an editorial weather experience with live conditions, hourly insight and a seven-day outlook.">
+  <meta property="og:title" content="ATMOS — Weather, in its element">
+  <meta property="og:description" content="A beautifully considered, responsive weather experience powered by live weather data.">
+  <title>ATMOS — Weather, in its element</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="site-shell">
+    <section class="hero-landscape" aria-label="Atmospheric weather overview">
+      <div class="hero-image"></div>
+      <div class="hero-shade"></div>
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="ATMOS home"><span class="brand-mark">✳</span><span>ATMOS</span></a>
+        <div class="topbar-center"><span class="pin-mark">⌖</span><span>WEATHER, WHERE YOU ARE</span><span class="topbar-dot"></span><span id="current-date">Today</span></div>
+        <div class="topbar-actions"><button id="unit-toggle" class="unit-button" type="button" aria-label="Toggle Celsius and Fahrenheit">°C <i>/</i> °F</button><a class="menu-link" href="#forecast">THE OUTLOOK <span>↘</span></a></div>
+      </header>
+
+      <div class="hero-content" id="top">
+        <div class="hero-copy">
+          <p class="kicker"><span></span> THE ATMOSPHERIC JOURNAL</p>
+          <h1>Every sky<br>has a <em>story.</em></h1>
+          <p class="hero-intro">A little closer to the weather.<br>A little more in tune with your day.</p>
+          <div class="hero-location-line"><span class="live-pulse"></span><span>LIVE CONDITIONS</span><span class="line-divider"></span><span>7-DAY FORECAST</span></div>
+        </div>
+
+        <section class="weather-feature" aria-label="Current weather">
+          <div class="feature-topline"><span class="feature-label">CURRENT CONDITIONS</span><span class="live-label"><i></i> LIVE</span></div>
+          <div class="feature-place"><div><p class="micro-label">YOUR PLACE, RIGHT NOW</p><h2 id="city-name">Pune, India</h2><p id="weather-time" class="feature-date">Today</p></div><div class="weather-symbol" id="weather-symbol" aria-hidden="true">☀</div></div>
+          <div class="feature-temperature"><h3 id="temperature">--°</h3><div><p id="weather-description">Getting the latest sky report…</p><span id="feels-like">Feels like --°</span></div></div>
+          <div class="feature-rule"></div>
+          <div class="feature-facts">
+            <div><span>HIGH / LOW</span><strong id="temperature-range">H: --° / L: --°</strong></div>
+            <div><span>WIND</span><strong id="wind-speed">-- km/h</strong></div>
+            <div><span>HUMIDITY</span><strong id="humidity">--%</strong></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="landscape-caption"><span>01 / THE DAILY BRIEF</span><span>OBSERVE · UNDERSTAND · EXPLORE</span></div>
+      <div class="weather-scene" id="weather-scene" aria-hidden="true">
+        <div class="scene-glow"></div><div class="star-field" id="star-field"></div>
+        <div class="orbit-ring orbit-ring-one"></div><div class="orbit-ring orbit-ring-two"></div>
+        <div class="sun-orb" id="sun-orb"><div class="sun-core"></div></div>
+        <div class="cloud cloud-back"><span></span></div><div class="cloud cloud-mid"><span></span></div><div class="cloud cloud-front"><span></span></div>
+        <div class="lightning-flash"></div><div class="weather-particles" id="weather-particles"></div>
+      </div>
+    </section>
+
+    <section class="search-band" aria-label="Find a city">
+      <form id="search-form" class="search-form"><span class="search-symbol">⌕</span><input id="city-input" type="text" placeholder="Search a city or destination…" autocomplete="off" required><button id="search-button" type="submit">Explore weather <span>↗</span></button></form>
+      <button id="location-button" class="location-button" type="button"><span>◎</span> Use my location</button>
+      <p id="message" class="message" role="status" aria-live="polite">Loading weather information…</p>
+      <div class="city-shortcuts"><span class="shortcut-label">QUICK PLACES</span><button type="button" class="city-chip" data-city="Pune">Pune</button><button type="button" class="city-chip" data-city="Mumbai">Mumbai</button><button type="button" class="city-chip" data-city="Delhi">Delhi</button><button type="button" class="city-chip" data-city="London">London</button></div>
+    </section>
+
+    <section class="content-section conditions-section">
+      <div class="section-heading"><div><p class="kicker">02 / THE SMALL DETAILS</p><h2>What the air is saying.</h2></div><p class="section-note">A clearer picture of the conditions<br>shaping the hours ahead.</p></div>
+      <div class="details-grid">
+        <article class="detail-card"><span class="detail-index">01</span><span class="detail-icon">◌</span><p>Humidity</p><h3 id="humidity-card">--%</h3><small>MOISTURE IN THE AIR</small></article>
+        <article class="detail-card"><span class="detail-index">02</span><span class="detail-icon">↝</span><p>Wind speed</p><h3 id="wind-card">-- km/h</h3><small>NEAR-SURFACE WIND</small></article>
+        <article class="detail-card"><span class="detail-index">03</span><span class="detail-icon">⌁</span><p>Precipitation</p><h3 id="precipitation">-- mm</h3><small>RECENT PRECIPITATION</small></article>
+        <article class="detail-card"><span class="detail-index">04</span><span class="detail-icon">⌖</span><p>Feels like</p><h3 id="feels-detail">--°</h3><small>PERCEIVED TEMPERATURE</small></article>
+        <article class="detail-card"><span class="detail-index">05</span><span class="detail-icon">☼</span><p>UV index</p><h3 id="uv-index">--</h3><small>DAILY MAXIMUM</small></article>
+        <article class="detail-card"><span class="detail-index">06</span><span class="detail-icon">◷</span><p>Sunrise / sunset</p><h3 id="sun-times">-- / --</h3><small>LOCAL SUN TIMES</small></article>
+        <article class="detail-card"><span class="detail-index">07</span><span class="detail-icon">◉</span><p>Visibility</p><h3 id="visibility">-- km</h3><small>HORIZONTAL VISIBILITY</small></article>
+        <article class="detail-card"><span class="detail-index">08</span><span class="detail-icon">⊙</span><p>Pressure</p><h3 id="pressure">-- hPa</h3><small>SEA-LEVEL PRESSURE</small></article>
+        <article class="detail-card"><span class="detail-index">09</span><span class="detail-icon">☁</span><p>Cloud cover</p><h3 id="cloud-cover">--%</h3><small>SKY COVERAGE</small></article>
+      </div>
+    </section>
+
+    <section class="forecast-section content-section" id="forecast">
+      <div class="section-heading"><div><p class="kicker">03 / THE HOURS AHEAD</p><h2>A day, in changing light.</h2></div><p class="section-note">Follow the temperature through<br>the next part of your day.</p></div>
+      <div class="trend-panel"><div class="trend-heading"><span>TEMPERATURE RHYTHM</span><span>NEXT 24 HOURS</span></div><div id="temperature-chart" class="temperature-chart" role="img" aria-label="Hourly temperature trend chart"><span class="chart-empty">Your temperature trend will appear here.</span></div></div>
+      <div class="hourly-grid" id="hourly-grid"><p class="forecast-placeholder">Hourly conditions will appear here.</p></div>
+    </section>
+
+    <section class="week-section content-section">
+      <div class="section-heading"><div><p class="kicker">04 / THE LONGER VIEW</p><h2>The week, unfolding.</h2></div><p class="section-note">Seven days of weather,<br>at a glance.</p></div>
+      <div class="forecast-grid" id="forecast-grid"><p class="forecast-placeholder">Your weekly outlook will appear here.</p></div>
+    </section>
+
+    <section class="studio-section content-section">
+      <div class="studio-copy"><p class="kicker">05 / A LITTLE WEATHER PLAY</p><h2>Step into another sky.</h2><p>Explore the atmosphere. Preview a different condition and light setting without changing the live weather report.</p></div>
+      <div class="studio-controls">
+        <label for="scene-select">WEATHER SCENE<select id="scene-select"><option value="0">Clear sky</option><option value="2">Partly cloudy</option><option value="3">Overcast</option><option value="45">Fog</option><option value="51">Drizzle</option><option value="61">Rain</option><option value="66">Freezing rain</option><option value="71">Snow</option><option value="77">Snow grains</option><option value="80">Rain showers</option><option value="85">Snow showers</option><option value="95">Thunderstorm</option><option value="96">Thunderstorm with hail</option></select></label>
+        <label for="scene-time">LIGHT<select id="scene-time"><option value="day">Daylight</option><option value="night">Night</option></select></label>
+        <div class="studio-buttons"><button type="button" id="preview-scene" class="studio-button">Preview scene ↗</button><button type="button" id="live-scene" class="studio-reset">Return to live</button></div>
+        <span id="scene-mode-note" class="scene-mode-note" aria-live="polite">Live weather scene</span>
+      </div>
+    </section>
+
+    <footer class="footer"><a class="footer-brand" href="#top">ATMOS<span>✳</span></a><p>Made for people who look up.</p><p>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · Built with curiosity.</p></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
