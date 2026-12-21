@@ -97,3 +97,4 @@ Keep `index.html`, `style.css`, `script.js` and the `assets` directory together 
 ## License
 
 Released under the MIT License. See [LICENSE](LICENSE).
+---
