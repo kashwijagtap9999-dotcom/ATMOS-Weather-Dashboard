@@ -1,22 +1,23 @@
 
 {
+  "id": "/",
   "name": "ATMOS Weather Dashboard",
   "short_name": "ATMOS",
   "description": "A beautiful, real-time weather experience.",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#f5eee5",
   "theme_color": "#c87950",
   "icons": [
     {
-      "src": "./assets/atmos-icon-192.png",
+      "src": "/assets/atmos-icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "./assets/atmos-icon-512.png",
+      "src": "/assets/atmos-icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
