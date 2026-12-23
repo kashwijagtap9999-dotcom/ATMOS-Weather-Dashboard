@@ -686,3 +686,17 @@ liveSceneButton?.addEventListener("click", () => {
 
 // 20. LOAD PUNE WEATHER WHEN WEBSITE OPENS
 searchWeather("Pune");
+// Register ATMOS Progressive Web App Service Worker
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      const registration = await navigator.serviceWorker.register(
+        "./service-worker.js"
+      );
+
+      console.log("ATMOS PWA is ready!", registration);
+    } catch (error) {
+      console.error("ATMOS PWA registration failed:", error);
+    }
+  });
+}
